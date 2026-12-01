@@ -18,7 +18,7 @@ execution detail in focused notes and link it from here.
 - Guide ingestion/catalog: [`ingest.py`](./ingest.py), [`guide_catalog.py`](./guide_catalog.py)
 - Deterministic rules: [`deterministic_special_case_registry.py`](./deterministic_special_case_registry.py), [`special_case_builders.py`](./special_case_builders.py)
 - Android app: [`android-app`](./android-app)
-- Bench outputs: [`artifacts/bench`](./artifacts/bench)
+- Bench outputs: `artifacts/bench/` (gitignored local output; absent in a fresh clone)
 - Prompt packs: [`artifacts/prompts`](./artifacts/prompts)
 - Handoffs, dispatches, reviews: [`notes`](./notes)
 
@@ -43,6 +43,12 @@ Guide prompt validation:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_guide_prompt_validation.ps1 -Wave be -PythonPath .\.venvs\senku-validate\Scripts\python.exe
 ```
 
+Android build and unit tests, from `android-app/` (see [`android-app/README.md`](./android-app/README.md) for `JAVA_HOME` and device lanes):
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest --console=plain
+```
+
 ## Operating Rules
 
 - Re-ingest after guide edits before trusting retrieval behavior.
@@ -50,3 +56,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_guide_prompt_v
 - For safety-critical guide edits, grep for shared formulas, thresholds, dose-like statements, and invariants before validation.
 - Prefer focused routing blocks and reciprocal links before merging guide families.
 - Keep Android/emulator work behind the Android lane notes unless the user explicitly reopens that path.
+- Work on a branch; never commit to `master` directly.
+
+## Memory
+
+- Durable context index: [`docs/memory/README.md`](./docs/memory/README.md)
+- Current queue: [`notes/ACTIVE_WORK_TRACKER_20260426.md`](./notes/ACTIVE_WORK_TRACKER_20260426.md) · Latest Android proofs: [`notes/LATEST_ANDROID_PROOFS.md`](./notes/LATEST_ANDROID_PROOFS.md)
+- At handoff, record branch, commit, checks run and the first next action in the PR description or a dated `notes/PLANNER_HANDOFF_*.md`.
