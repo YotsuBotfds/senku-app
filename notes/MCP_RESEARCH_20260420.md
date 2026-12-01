@@ -151,7 +151,7 @@ R-pack poisoning coverage) would benefit from structured peek
 
 - Install: `"command": "uvx", "args": ["chroma-mcp",
   "--client-type", "persistent", "--data-dir",
-  "C:\\Users\\tateb\\...\\chroma_db"]`
+  "%USERPROFILE%\\...\\chroma_db"]`
 - Maturity: v0.2.6 family, official, last PyPI version Aug
   2025 — slower cadence; confirm version compatibility with
   your Chroma client.

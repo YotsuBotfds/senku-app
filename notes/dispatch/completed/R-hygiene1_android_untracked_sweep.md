@@ -13,7 +13,7 @@ Planner ran the inventory and received user sign-off on all four decision points
 - **D3 — `senku_model_store.xml` (SharedPreferences dump with device path):** IGNORE. Device runtime state, not app source.
 - **D4 — `deterministic_predicate_manifest.txt` (desktop↔android predicate parity mapping):** TRACK. Cross-language reference; high utility.
 
-All other items are unambiguous (source → track; build output → ignore; `local.properties` → ignore because it leaks `sdk.dir=C:\Users\tateb\...`).
+All other items are unambiguous (source → track; build output → ignore; `local.properties` → ignore because it leaks `sdk.dir=%USERPROFILE%\...`).
 
 ## Precondition
 

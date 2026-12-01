@@ -215,7 +215,7 @@ Handoff fires with R-track1 v3 scout round 3 in flight. Three scenarios:
 
 ## MCP state
 
-- **Claude Code (`.mcp.json`):** Serena registered. `.mcp.json:11` hardcodes `C:\\Users\\tateb\\Documents\\senku_local_testing_bundle_20260410` — machine-specific. R-track1 v3 Rule 9 routes to IGNORE (not TRACK). **Do NOT track `.mcp.json`.**
+- **Claude Code (`.mcp.json`):** Serena registered. `.mcp.json:11` hardcodes `%USERPROFILE%\\Documents\\senku_local_testing_bundle_20260410` — machine-specific. R-track1 v3 Rule 9 routes to IGNORE (not TRACK). **Do NOT track `.mcp.json`.**
 - **Codex CLI (`~/.codex/config.toml`):** context7 still registered. Used: zero this session.
 - **`opencode.json`** (tracked): context7, git, sequential-thinking, puppeteer per AGENTS.md:80. Shared MCP config of record. Currently dirty in working tree (M) — pre-existing, not staged by R-track1 per §Boundaries.
 - **OpenCode / Basic Memory:** OpenCode archived. Basic Memory unchanged.

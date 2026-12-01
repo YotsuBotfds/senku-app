@@ -18,7 +18,7 @@
 >
 > **v5.5 — Codex round-7 fixes (preserved):** Codex round 7 reviewed v5.4 and found 1 High + 3 Medium + 1 Low. All folded.
 > • **Finding 1 (Step 13(j) vs acceptance mismatch):** Step 13(j) was a single prose paragraph; acceptance awk-counted >=5 sub-bullets — faithful executor could pass Step 13 and still fail acceptance. v5.5 reformats (j) as per-sub-bullet (like (h)), with enumeration command + the 17+ known candidates spelled out individually.
-> • **Finding 2 (machine-path regex username-specific):** v5.4 regex hardcoded `tateb`/`tate`, missing `/Users/tbronson/...` in tracked `README_OPEN_IN_CODEX.md:5,42`. Generalized to `[A-Za-z0-9._-]+` to catch any username. Markdown-doc carve-out from v5.2 handles README-type files as surface-only.
+> • **Finding 2 (machine-path regex username-specific):** v5.4 regex hardcoded the owner's usernames, missing `/Users/<user>/...` in tracked `README_OPEN_IN_CODEX.md:5,42`. Generalized to `[A-Za-z0-9._-]+` to catch any username. Markdown-doc carve-out from v5.2 handles README-type files as surface-only.
 > • **Finding 3 (Rule 2c import-detection brittle):** real PowerShell callers assign the module path to `$commonHarnessModule` then `Import-Module $commonHarnessModule`, which the `Import-Module.*<basename>` regex misses. v5.5 uses `grep -lF "<basename>.psm1"` — catches both direct and variable-indirection patterns.
 > • **Finding 4 (Rule 2d cross-candidate gap):** `grep ... $(git ls-files)` only scanned pre-existing tracked files, missing same-pass TRACK candidates. If `run_bench_guarded.sh` TRACKs this pass, its reference to `kill_bench_orphans.sh` is invisible to the pre-pass grep. v5.5 adds a Pass 2 that scans the same-slice TRACK list itself.
 > • **Finding 5 (stale py_compile block orphaned):** v5.3 added the real `python -c "import tests.<name>"` import-smoke but didn't delete the v5.2 py_compile block it replaced — both were present. Removed the stale block; the current block correctly documents ImportError coverage.
@@ -40,7 +40,7 @@
 > **Operational note (shell).** Codex round 5 confirmed default shell in Tate's workspace is PowerShell; `bash` not on PATH at check time. Precondition 0 already hard-gates on `bash --version`; expected failure mode is executor opens Git Bash / WSL and re-launches. No slice change required — behavior is correct.
 >
 > **v5.2 — Codex round-4 fixes (preserved):** Codex round 4 reviewed v5.1 and found 3 High + 1 Medium + 1 Low issue. All folded; atomic shape preserved.
-> • **Finding 1 (TRACK-all subtrees tripped unified machine-path / non-LAN-URL HARD STOP):** URL regex narrowed to FQDN-shape only (excludes template fragments like `http://{args.host}` in `tools/sidecar-viewer/server.py:169` and `"http://" + config.host` in `litert-host-jvm/src/.../LiteRtOpenAiServer.java:72`). Machine-path policy refined: HARD STOP for CODE files (`.py`, `.ps1`, `.java`, `.js`, `.ts`, `.go`, `.c`, `.cpp`, `.sh`, `.kt`, `.rs`); surface-only for MARKDOWN / plaintext (`.md`, `.txt`) where dev-note path references are benign operational context (e.g., `uiplanning/IMPLEMENTATION_LOG_20260413.md:1480` cites `C:\Users\tateb\Downloads\gemma-4-E2B-it.litertlm` — operational, not a leak).
+> • **Finding 1 (TRACK-all subtrees tripped unified machine-path / non-LAN-URL HARD STOP):** URL regex narrowed to FQDN-shape only (excludes template fragments like `http://{args.host}` in `tools/sidecar-viewer/server.py:169` and `"http://" + config.host` in `litert-host-jvm/src/.../LiteRtOpenAiServer.java:72`). Machine-path policy refined: HARD STOP for CODE files (`.py`, `.ps1`, `.java`, `.js`, `.ts`, `.go`, `.c`, `.cpp`, `.sh`, `.kt`, `.rs`); surface-only for MARKDOWN / plaintext (`.md`, `.txt`) where dev-note path references are benign operational context (e.g., `uiplanning/IMPLEMENTATION_LOG_20260413.md:1480` cites `%USERPROFILE%\Downloads\gemma-4-E2B-it.litertlm` — operational, not a leak).
 > • **Finding 2 (Rule 4.c fix absent from Step 5):** Step 5 step 4 now uses two-pass grep (quoted-path + Path-construction) matching the v5.1 Rule 4.c definition. Explicit TRACK overrides for `tests/test_delta_prompt_scripts.py` and `tests/test_run_guide_prompt_validation_harness.py` restated inside Step 5 so it's standalone.
 > • **Finding 3 (hash / staging not whitespace-safe):** Step 8 / Step 11 hash-manifest loops now read from a NUL-delimited TRACK list (`artifacts/R-track1_track_list_20260422.nul`) via `while IFS= read -r -d ''`. Step 9 staging uses `xargs -0 -a <list> git add --` instead of word-splitting `<explicit-paths>`. Handles paths with spaces like `uiplanning/Technical Architecture for Autonomous Multi-Model Engineering Swarms_ ... Scouts.md`.
 > • **Finding 4 (acceptance overclaims Step 10 scope):** Step 10 now includes a py_compile pass over every TRACK-dispositioned `tests/*.py` (BLOCKING). Acceptance §Import-smoke split into two bullets: root + scripts import-smoke and tests py_compile.
@@ -109,7 +109,7 @@
 
 **Files:**
 - Local state markers: `.codex_rgal1_flake_dir.txt`, `.codex_stage2_rerun2_root.txt`
-- MCP config (MACHINE-SPECIFIC): `.mcp.json` — line 11 hardcodes `C:\\Users\\tateb\\Documents\\senku_local_testing_bundle_20260410`. **NOT TRACK-able as-is.** AGENTS.md line 80 names `opencode.json` (separate, tracked) as the MCP config of record. `.mcp.json` is local-only.
+- MCP config (MACHINE-SPECIFIC): `.mcp.json` — line 11 hardcodes `%USERPROFILE%\\Documents\\senku_local_testing_bundle_20260410`. **NOT TRACK-able as-is.** AGENTS.md line 80 names `opencode.json` (separate, tracked) as the MCP config of record. `.mcp.json` is local-only.
 - Zip backups: `4-13guidearchive.zip`, `guides.zip`
 - Mirror of AGENTS.md: `CLAUDE.md`
 - State/snapshot docs: `CURRENT_LOCAL_TESTING_STATE_20260410.md`, `LM_STUDIO_MODELS_20260410.json`, `UI_DIRECTION_AUDIT_20260414.md`
@@ -213,7 +213,7 @@ Apply in order. First match wins, EXCEPT Rule 5a is an additive carry-over rule 
 
 **Rule 2a — AGENTS.md-named non-`.py` asset = TRACK.** `test_prompts.txt` (AGENTS line 93). TRACK unless Rule 1 fires. Apply the same secret/machine-path scan as for code.
 
-**Rule 2b — AGENTS.md-named `.ps1` operator script = TRACK (v5 — NEW per Tate directive).** Any `scripts/*.ps1` named in AGENTS.md is a canonical operator tool. TRACK unless Rule 1 fires. Authoritative list (9 untracked candidates at slice-drafting time): `scripts/push_mobile_pack_to_android.ps1` (AGENTS.md:53), `scripts/run_android_prompt.ps1` (:55), `scripts/run_android_search_log_only.ps1` (:56), `scripts/run_android_ui_validation_pack.ps1` (:57), `scripts/start_senku_emulator_matrix.ps1` (:58), `scripts/start_senku_device_mirrors.ps1` (:60), `scripts/run_guide_prompt_validation.ps1` (:61), `scripts/start_qwen27_scout_job.ps1` (:66), `scripts/get_qwen27_scout_job.ps1` (:67). Secret-scan each with the v4 pattern set (machine-specific paths are a realistic risk in PowerShell scripts — flag hard-STOP on `C:\\Users\\tateb` hits).
+**Rule 2b — AGENTS.md-named `.ps1` operator script = TRACK (v5 — NEW per owner directive).** Any `scripts/*.ps1` named in AGENTS.md is a canonical operator tool. TRACK unless Rule 1 fires. Authoritative list (9 untracked candidates at slice-drafting time): `scripts/push_mobile_pack_to_android.ps1` (AGENTS.md:53), `scripts/run_android_prompt.ps1` (:55), `scripts/run_android_search_log_only.ps1` (:56), `scripts/run_android_ui_validation_pack.ps1` (:57), `scripts/start_senku_emulator_matrix.ps1` (:58), `scripts/start_senku_device_mirrors.ps1` (:60), `scripts/run_guide_prompt_validation.ps1` (:61), `scripts/start_qwen27_scout_job.ps1` (:66), `scripts/get_qwen27_scout_job.ps1` (:67). Secret-scan each with the v4 pattern set (machine-specific paths are a realistic risk in PowerShell scripts — flag hard-STOP on `%USERPROFILE%` hits).
 
 **Rule 2c - PowerShell module `scripts/*.psm1` imported by tracked-or-TRACK-candidate ps1 = TRACK (v5.8 - resolve against the validated TRACK ledger in Step 6.5).** Enumerate untracked `.psm1` via `git status --short | awk '$1=="??"' | grep -E "^\\?\\? scripts/.+\\.psm1$"`. Secret-scan in Step 4c immediately, but do not finalize TRACK / DEFER there. Final Rule 2c resolution in Step 6.5 scans BOTH the already-tracked corpus AND `artifacts/R-track1_track_paths_validated_20260422.txt`, which contains only files that have already passed Rule 1 + category disposition. This catches the common PowerShell pattern of assigning the module path to a variable (e.g., `$commonHarnessModule = Join-Path $PSScriptRoot "android_harness_common.psm1"` then `Import-Module $commonHarnessModule`), which `Import-Module.*<basename>` regex misses.
 
@@ -332,7 +332,7 @@ grep -nE "-----BEGIN (RSA|OPENSSH|EC|DSA|PGP) (PRIVATE KEY|CERTIFICATE)" <file>
 grep -nE "[A-Za-z0-9+/]{48,}={0,2}" <file>
 
 # Machine-specific absolute paths (v5.5 — generalized per Codex round-7 Finding 2).
-# Prior versions hardcoded `tateb` / `tate`, missing `/Users/tbronson` in tracked
+# Prior versions hardcoded the owner's usernames, missing `/Users/<user>` in tracked
 # `README_OPEN_IN_CODEX.md:5,42` and any future contributor's username. v5.5 matches
 # any user-home path shape regardless of username.
 grep -nE "C:\\\\Users\\\\[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+" <file>
@@ -357,12 +357,12 @@ grep -nE "^//[^/]|\\\\\\\\[^\\\\]" <file>
 - **Hard STOP (Rule 1):** Applies regardless of disposition.
   - Authorization-shaped tokens, PEM/private keys, high-entropy base64 blobs.
   - Non-LAN URLs with a real FQDN (FQDN-shape regex above) that aren't obvious dev dependencies (PyPI, GitHub, etc.).
-  - **Machine-specific absolute paths (`C:\Users\tateb`, `/home/tateb`, `/Users/tate`) IN CODE FILES that are TRACK-dispositioned.** Code files = `.py`, `.ps1`, `.java`, `.js`, `.ts`, `.go`, `.c`, `.cpp`, `.sh`, `.kt`, `.rs`. Machine paths in code are real identity leaks.
+  - **Machine-specific absolute paths (`C:\Users\<user>`, `/home/<user>`, `/Users/<user>`) IN CODE FILES that are TRACK-dispositioned.** Code files = `.py`, `.ps1`, `.java`, `.js`, `.ts`, `.go`, `.c`, `.cpp`, `.sh`, `.kt`, `.rs`. Machine paths in code are real identity leaks.
 - **Surface-but-continue (logged only, does NOT STOP):**
   - LAN URLs (e.g., `http://192.168.0.67:1234/v1` in `scripts/validate_bench_retry_slots.py:17`).
   - Template-fragment URLs that aren't FQDN-shaped (excluded by the FQDN regex by design).
-  - **Machine-specific paths IN MARKDOWN / PLAINTEXT DOCS (`.md`, `.txt`) that are TRACK-dispositioned** (v5.2 — refined per Codex round-4 Finding 1). Dev notes routinely reference local paths like `C:\Users\tateb\Downloads\gemma-4-E2B-it.litertlm` (e.g., `uiplanning/IMPLEMENTATION_LOG_20260413.md:1480`); these are benign operational context, not exfiltration signals. Log and continue.
-  - Machine-specific paths IN FILES THAT ARE IGNORE-DISPOSITIONED (e.g., `.mcp.json:11` has `C:\\Users\\tateb\\...` but Rule 9 IGNOREs the file; the path never enters the tree). Log the finding in the report §Secret-scan outcome for audit, but do not STOP.
+  - **Machine-specific paths IN MARKDOWN / PLAINTEXT DOCS (`.md`, `.txt`) that are TRACK-dispositioned** (v5.2 — refined per Codex round-4 Finding 1). Dev notes routinely reference local paths like `%USERPROFILE%\Downloads\gemma-4-E2B-it.litertlm` (e.g., `uiplanning/IMPLEMENTATION_LOG_20260413.md:1480`); these are benign operational context, not exfiltration signals. Log and continue.
+  - Machine-specific paths IN FILES THAT ARE IGNORE-DISPOSITIONED (e.g., `.mcp.json:11` has `%USERPROFILE%\\...` but Rule 9 IGNOREs the file; the path never enters the tree). Log the finding in the report §Secret-scan outcome for audit, but do not STOP.
   - Emails in author strings / license headers.
 - **Planner safelist carry-forward:** `http://localhost:1234/v1` in `config.py`, `requirements.txt` package URLs — marked safe historically. Also pre-authorized: non-FQDN URL fragments in `tools/sidecar-viewer/server.py` (template: `http://{args.host}`), `litert-host-jvm/src/.../LiteRtOpenAiServer.java` (concat: `"http://" + config.host`). Machine-path mentions in `uiplanning/*.md` pre-authorized per the markdown-doc carve-out above.
 
@@ -528,7 +528,7 @@ cat artifacts/R-track1_support_file_candidates_20260422.txt
 
 For each AGENTS-named `.ps1` script in §Rule 2b's authoritative list (verified against `git status --short | awk '$1=="??"' | grep -E "^\\?\\? scripts/.+\\.ps1$"` — only items that appear in BOTH the AGENTS-named list AND the untracked-ps1 list):
 
-1. Secret-scan with the v4 pattern set. **Machine-path hits are real risks** in PowerShell scripts that automate local paths — `C:\\Users\\tateb` and similar trigger HARD STOP (Rule 1); LAN URLs (10.x, 127.x, 172.16-31.x, 192.168.x, localhost) surface-and-continue.
+1. Secret-scan with the v4 pattern set. **Machine-path hits are real risks** in PowerShell scripts that automate local paths — `%USERPROFILE%` and similar trigger HARD STOP (Rule 1); LAN URLs (10.x, 127.x, 172.16-31.x, 192.168.x, localhost) surface-and-continue.
 2. TRACK under Rule 2b unless Rule 1 fires.
 3. Record. If TRACK, append the literal path to `artifacts/R-track1_track_paths_raw_20260422.txt` immediately.
 

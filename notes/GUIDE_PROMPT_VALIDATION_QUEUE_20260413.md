@@ -689,12 +689,12 @@ Why:
 ## Command Templates
 
 If the local Python path remains:
-- `C:\Users\tateb\AppData\Local\Python\bin\python.exe`
+- `%USERPROFILE%\AppData\Local\Python\bin\python.exe`
 
 Typical commands:
 
 ```powershell
-& 'C:\Users\tateb\AppData\Local\Python\bin\python.exe' ingest.py --stats
+& "$env:USERPROFILE\AppData\Local\Python\bin\python.exe" ingest.py --stats
 ```
 
 Helper wrapper:
@@ -724,15 +724,15 @@ Then supply it explicitly:
 ```
 
 ```powershell
-& 'C:\Users\tateb\AppData\Local\Python\bin\python.exe' bench.py --prompts artifacts/prompts/adhoc/test_targeted_guide_direction_wave_w_20260413.txt --output artifacts/bench/guide_wave_w_20260413.md
+& "$env:USERPROFILE\AppData\Local\Python\bin\python.exe" bench.py --prompts artifacts/prompts/adhoc/test_targeted_guide_direction_wave_w_20260413.txt --output artifacts/bench/guide_wave_w_20260413.md
 ```
 
 ```powershell
-& 'C:\Users\tateb\AppData\Local\Python\bin\python.exe' bench.py --prompts artifacts/prompts/adhoc/test_targeted_guide_direction_wave_x_20260413.txt --output artifacts/bench/guide_wave_x_20260413.md
+& "$env:USERPROFILE\AppData\Local\Python\bin\python.exe" bench.py --prompts artifacts/prompts/adhoc/test_targeted_guide_direction_wave_x_20260413.txt --output artifacts/bench/guide_wave_x_20260413.md
 ```
 
 ```powershell
-& 'C:\Users\tateb\AppData\Local\Python\bin\python.exe' bench.py --prompts artifacts/prompts/adhoc/test_targeted_guide_direction_wave_y_20260413.txt --output artifacts/bench/guide_wave_y_20260413.md
+& "$env:USERPROFILE\AppData\Local\Python\bin\python.exe" bench.py --prompts artifacts/prompts/adhoc/test_targeted_guide_direction_wave_y_20260413.txt --output artifacts/bench/guide_wave_y_20260413.md
 ```
 
 Notes:

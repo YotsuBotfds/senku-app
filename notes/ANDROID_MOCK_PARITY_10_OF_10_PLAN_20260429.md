@@ -331,7 +331,7 @@ Remaining top visual drift after this wave:
 - `guide-tablet-landscape.png` MAE `15.08`.
 
 Deep-review file now active:
-`C:\Users\tateb\Downloads\uiuxreviewdeepresearch.md`.
+`%USERPROFILE%\Downloads\uiuxreviewdeepresearch.md`.
 
 Deep-review recommendations already addressed by recent commits:
 

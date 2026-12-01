@@ -47,7 +47,7 @@ This note records the active continuation floor for the current Android iteratio
 
 - Current snapshot folder: [`../artifacts/snapshots/senku_android_snapshot_20260412_234900`](../artifacts/snapshots/senku_android_snapshot_20260412_234900)
 - Current snapshot zip: [`../artifacts/snapshots/senku_android_snapshot_20260412_234900.zip`](../artifacts/snapshots/senku_android_snapshot_20260412_234900.zip)
-- Desktop copy: [`C:/Users/tateb/Desktop/senku_android_snapshot_20260412_234900.zip`](C:/Users/tateb/Desktop/senku_android_snapshot_20260412_234900.zip)
+- Desktop copy: [`~/Desktop/senku_android_snapshot_20260412_234900.zip`](~/Desktop/senku_android_snapshot_20260412_234900.zip)
 - Snapshot folder: [`../artifacts/snapshots/senku_android_snapshot_20260412_120727`](../artifacts/snapshots/senku_android_snapshot_20260412_120727)
 - Snapshot zip: [`../artifacts/snapshots/senku_android_snapshot_20260412_120727.zip`](../artifacts/snapshots/senku_android_snapshot_20260412_120727.zip)
 
@@ -933,7 +933,7 @@ This note records the active continuation floor for the current Android iteratio
 - Snapshot state:
   - the snapshot folder is still present at [`../artifacts/snapshots/senku_android_snapshot_20260412_120727`](../artifacts/snapshots/senku_android_snapshot_20260412_120727)
   - the user-kept desktop zip copy exists at:
-    - [`C:/Users/tateb/Desktop/senku_android_snapshot_20260412_120727.zip`](C:/Users/tateb/Desktop/senku_android_snapshot_20260412_120727.zip)
+    - [`~/Desktop/senku_android_snapshot_20260412_120727.zip`](~/Desktop/senku_android_snapshot_20260412_120727.zip)
   - a repo-local zip copy has now been restaged at:
     - [`../artifacts/snapshots/senku_android_snapshot_20260412_120727.zip`](../artifacts/snapshots/senku_android_snapshot_20260412_120727.zip)
 - Runtime knob drift confirmed again:

@@ -8,7 +8,7 @@ import org.junit.Test;
 public final class UserVisibleFailureCopyTest {
     private static final RuntimeException LEAKY_FAILURE = new RuntimeException(
         "android.database.sqlite.SQLiteException near SELECT from /data/data/com.senku.mobile/files/mobile_pack/senku.db " +
-            "content://provider/model.task http://127.0.0.1:1234/v1 C:\\Users\\tateb\\Downloads\\model.task " +
+            "content://provider/model.task http://127.0.0.1:1234/v1 C:\\Users\\example\\Downloads\\model.task " +
             "at com.senku.mobile.PackRepository.search(PackRepository.java:42)"
     );
 

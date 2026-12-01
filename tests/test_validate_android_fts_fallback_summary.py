@@ -30,7 +30,7 @@ def make_summary() -> dict:
         "dry_run": False,
         "device_lock_posture": "required_per_device",
         "device_lock_used": True,
-        "adb_path": r"C:\Users\tateb\AppData\Local\Android\Sdk\platform-tools\adb.exe",
+        "adb_path": r"C:\Users\example\AppData\Local\Android\Sdk\platform-tools\adb.exe",
         "host_adb_platform_tools_version": "36.0.0-13206524",
         "device_count": 2,
         "devices": ["emulator-5554", "emulator-5556"],

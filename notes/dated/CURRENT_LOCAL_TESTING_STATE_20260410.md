@@ -1,6 +1,6 @@
 # Current Local Testing State — 2026-04-10
 
-Historical note: This bundle-era local-testing snapshot was relocated from the repo root into `notes/dated/` in D13. The `/Users/tbronson/...` path examples below are preserved as historical context, not the current quick-start for this repo.
+Historical note: This bundle-era local-testing snapshot was relocated from the repo root into `notes/dated/` in D13. The `~/...` path examples below are preserved as historical context, not the current quick-start for this repo.
 
 ## Immediate Goal
 
@@ -40,7 +40,7 @@ That means comparison runs no longer require swapping `config.py` between lanes.
 ## Recommended First Commands
 
 ```bash
-cd /Users/tbronson/Desktop/senku_local_testing_bundle_20260410
+cd ~/Desktop/senku_local_testing_bundle_20260410
 source venv/bin/activate
 zsh scripts/verify_local_runtime.sh
 ```

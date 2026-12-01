@@ -56,7 +56,7 @@ None of these were verified for `installed_manifest_*.json` content in this rese
 
 ### 3.3 Push-source mechanism
 
-`scripts/push_mobile_pack_to_android.ps1` default source dir: `android-app\app\src\main\assets\mobile_pack` (the git-tracked bundle). Rerun4.5-retry-v2's pack_push log (`artifacts/cp9_stage2_rerun4_5_retry_v2_20260420_171857/pack_push_5558.log:2`) shows the 17:18 push used a DIFFERENT source: `C:\Users\tateb\Documents\senku_local_testing_bundle_20260410\artifacts\mobile_pack\senku_20260419_213821_r-pack`. The rerun explicitly pointed at an artifact r-pack dir, not the bundled one.
+`scripts/push_mobile_pack_to_android.ps1` default source dir: `android-app\app\src\main\assets\mobile_pack` (the git-tracked bundle). Rerun4.5-retry-v2's pack_push log (`artifacts/cp9_stage2_rerun4_5_retry_v2_20260420_171857/pack_push_5558.log:2`) shows the 17:18 push used a DIFFERENT source: `%USERPROFILE%\Documents\senku_local_testing_bundle_20260410\artifacts\mobile_pack\senku_20260419_213821_r-pack`. The rerun explicitly pointed at an artifact r-pack dir, not the bundled one.
 
 That source dir is still intact on disk. Its current content: SQLite `f5cb2706...` / 285483008 bytes / generated 2026-04-20T02:39:01 / 231 guides. mtime: 2026-04-19 21:39:01 CDT = 2026-04-20 02:39:01 UTC. **The dir contains the TARGET pack, not the DRIFTED pack.** The dir naming convention (`senku_YYYYMMDD_HHMMSS_r-pack`) reflects the dir's creation timestamp, not its content regeneration time — content can be refreshed in place.
 
@@ -128,7 +128,7 @@ If the planner can locate a terminal transcript from that session, the command s
 
 - List all mtimes under `artifacts/mobile_pack/*/senku_mobile.sqlite3` — any file whose mtime is inside the drift window is a candidate source.
 - Check Windows recycle bin for deleted `senku_*_r-pack` dirs — `Shell.Application` via PowerShell can enumerate `$rb = (New-Object -ComObject Shell.Application).NameSpace(10)`.
-- Check whether `C:\Users\tateb\Documents\senku_local_testing_bundle_20260410\db\` (the Chroma source) has timestamps consistent with a metadata-refresh operation in the window.
+- Check whether `%USERPROFILE%\Documents\senku_local_testing_bundle_20260410\db\` (the Chroma source) has timestamps consistent with a metadata-refresh operation in the window.
 
 ### 4.5 Reproducibility probe
 

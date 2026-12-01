@@ -342,7 +342,7 @@ prompts, `5` reviewed-card runtime answers, `5` answer-card passes, and
   FA #1 `needs_evidence_owner` row is gone. Proof:
   `artifacts/bench/rag_diagnostics_20260425_1513_fa_child_pill_runtime_fd_deterministic/`.
 - External deep-research backlog input from
-  `C:\Users\tateb\Documents\prep\Books\deep-research-report.md` is captured at
+  `%USERPROFILE%\Documents\prep\Books\deep-research-report.md` is captured at
   `notes/deep_research_report_backlog_20260425.md`. Main themes: canonical
   rendered corpus/partial expansion, high-liability metadata audit, runtime
   naming clarity, trust model, eval diagnostics, vector/release operations, and

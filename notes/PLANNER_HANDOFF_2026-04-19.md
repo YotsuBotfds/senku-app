@@ -38,7 +38,7 @@ says "can you inquire about X" or "can you scan for Y," he wants real
 scanning, not reassurance.
 
 He's on Windows. Paths in his messages often look like
-`C:/Users/tateb/Documents/senku_local_testing_bundle_20260410/...`.
+`~/Documents/senku_local_testing_bundle_20260410/...`.
 Your repo-relative paths work fine — don't echo his absolute paths back
 unnecessarily.
 

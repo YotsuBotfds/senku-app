@@ -105,7 +105,7 @@ From `notes/CP9_ACTIVE_QUEUE.md`:
 5. **`notes/R-RET1B_CORPUS_VOCAB_20260420.md`** — corpus vocabulary evidence for R-ret1b's revision decision.
 6. **`notes/SLICE_SHAPES_FORWARD_RESEARCH_20260420.md`** — still current for R-cls2 (§6 Option 1b resolved) and R-gal1 (§5). §4 R-ret1 section is historical now; R-ret1b/c/d evolved beyond it.
 7. **Prior handoffs:** `notes/PLANNER_HANDOFF_2026-04-20_EVENING.md`, `_MIDDAY`, `_EARLY_MORNING`, and the two 2026-04-19 evening ones. Lessons carry forward.
-8. **Memory files at `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`** — two new feedback memories from this session (`feedback_gitignore_inventory.md`, `feedback_no_pacing_recommendations.md`). Project state (`project_senku.md`) wasn't touched; still reflects CP9 RC v5 closure as the latest architecture snapshot.
+8. **Memory files at `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`** — two new feedback memories from this session (`feedback_gitignore_inventory.md`, `feedback_no_pacing_recommendations.md`). Project state (`project_senku.md`) wasn't touched; still reflects CP9 RC v5 closure as the latest architecture snapshot.
 
 ## What I got wrong (and what to learn from each)
 

@@ -252,13 +252,13 @@ Latest debug APK output:
 If a device is attached:
 
 ```powershell
-& 'C:\Users\tateb\AppData\Local\Android\Sdk\platform-tools\adb.exe' install -r app\build\outputs\apk\debug\app-debug.apk
+& "$env:USERPROFILE\AppData\Local\Android\Sdk\platform-tools\adb.exe" install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 If the emulator throws a transient signature/certificate parse failure during streamed install, retry with:
 
 ```powershell
-& 'C:\Users\tateb\AppData\Local\Android\Sdk\platform-tools\adb.exe' install --no-streaming app\build\outputs\apk\debug\app-debug.apk
+& "$env:USERPROFILE\AppData\Local\Android\Sdk\platform-tools\adb.exe" install --no-streaming app\build\outputs\apk\debug\app-debug.apk
 ```
 
 ## Instrumented Smoke

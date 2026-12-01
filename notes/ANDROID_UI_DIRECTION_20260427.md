@@ -1,7 +1,7 @@
 # Android UI Direction Roadmap - 2026-04-27
 
 Durable direction note distilled from the downloaded UI review
-`C:\Users\tateb\Downloads\Senku Android UI Direction Review.md`, reconciled
+`%USERPROFILE%\Downloads\Senku Android UI Direction Review.md`, reconciled
 with the current Android evidence lane. This is product/UI direction only. It
 does not approve reviewed-card runtime exposure, new card coverage, retrieval
 changes, or acceptance shortcuts.

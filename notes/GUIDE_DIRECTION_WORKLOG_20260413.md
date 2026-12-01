@@ -451,7 +451,7 @@
   - `nutrition-deficiency-disease-prevention` vs `nutritional-planning-deficiency-prevention`: mostly unit-basis / presentation-scope drift; standardize basis labels like `per 100 g`, `per serving`, or `per cooked cup`
   - `nutritional-planning-deficiency-prevention` vs `pharmacy-compounding`: ORS overlap is a false positive; prefer one canonical recipe source plus a short cross-link
 - Validation note superseding older PATH caveat: graph/invariant/conflict tooling now passes via
-  - `C:\Users\tateb\AppData\Local\Python\bin\python.exe -m unittest tests.test_build_guide_graph tests.test_extract_guide_invariants tests.test_find_guide_audit_hotspots tests.test_find_invariant_conflict_candidates -v`
+  - `%USERPROFILE%\AppData\Local\Python\bin\python.exe -m unittest tests.test_build_guide_graph tests.test_extract_guide_invariants tests.test_find_guide_audit_hotspots tests.test_find_invariant_conflict_candidates -v`
 
 ## Contradiction Normalization Pass
 

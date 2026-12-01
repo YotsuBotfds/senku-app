@@ -8,7 +8,7 @@ latest `git log -1` and `gh run list` output.
 ## Evidence Read
 
 - `notes/deep_research_report_triage_20260426.md`
-- `C:\Users\tateb\Downloads\deep-research-report.md`
+- `%USERPROFILE%\Downloads\deep-research-report.md`
 - Initial local git history inspected when this backlog was opened:
   `eb71a3c` through `36d306b`, including CI, FastEmbed, ingest freshness, and
   retrieval-index cache commits. Later continuation commits are recorded in the
