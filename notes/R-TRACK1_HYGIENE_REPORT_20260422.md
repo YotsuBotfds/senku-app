@@ -519,9 +519,9 @@ Applied pattern set: authorization-shaped tokens, PEM/private keys, high-entropy
 
 No Rule 1 hard-stop findings surfaced in any TRACK, IGNORE, or DEFER candidate reviewed in-scope.
 Surface-only findings recorded:
-- `.mcp.json`: machine_path (C:\\Users\\tateb)
-- `CURRENT_LOCAL_TESTING_STATE_20260410.md`: machine_path (/Users/tbronson)
-- `README_OPEN_IN_CODEX.md`: machine_path (/Users/tbronson), machine_path (/Users/tbronson)
+- `.mcp.json`: machine_path (C:\\Users\\<user>)
+- `CURRENT_LOCAL_TESTING_STATE_20260410.md`: machine_path (/Users/<user>)
+- `README_OPEN_IN_CODEX.md`: machine_path (/Users/<user>), machine_path (/Users/<user>)
 
 Import-smoke notes:
 - Root .py import-smoke: PASS (10/10)

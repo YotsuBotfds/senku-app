@@ -232,7 +232,7 @@ python ingest.py --stats
 - Real prompt validation, guide ingestion, and full tests are blocked by missing/unusable Python dependencies in this shell.
 - `uv run` works for lightweight Python execution with cached deps only; do not expect network installs.
 - `git diff --check` prints many CRLF warnings; these were not content blockers.
-- `git status` prints `C:\Users\tateb/.config/git/ignore` permission warnings; these were pre-existing and not content blockers.
+- `git status` prints `%USERPROFILE%/.config/git/ignore` permission warnings; these were pre-existing and not content blockers.
 - Windows validation helper scripts were added after this handoff was first written:
   - `scripts/senku_windows_python.psm1`: shared repo-local Python resolver and dependency smoke test.
   - `scripts/setup_windows_validation_env.ps1`: creates `.venvs\senku-validate` and, with `-AllowInstall`, installs `requirements.txt`.

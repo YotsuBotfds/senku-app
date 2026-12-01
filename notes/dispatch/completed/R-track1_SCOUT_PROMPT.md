@@ -78,7 +78,7 @@ Flag BLOCKING for import-smoke command correctness (e.g., missing `__init__.py` 
 v3 §Acceptance § Hard-anchored must-track list specifies 19 files. Verify each is:
 
 - **Actually on disk.** `for f in <list>; do test -f "$f" && echo PRESENT || echo MISSING; done`. Any MISSING = slice can't succeed. Flag BLOCKING.
-- **Actually tracking-eligible (no secret, not machine-specific).** Spot-check each with a fast secret-scan: `grep -niE "password|token|api[_-]?key|secret|bearer|credential|-----BEGIN |C:\\\\Users\\\\tateb" <file>`. Any hit = file can't be tracked as-is. Flag BLOCKING.
+- **Actually tracking-eligible (no secret, not machine-specific).** Spot-check each with a fast secret-scan: `grep -niE "password|token|api[_-]?key|secret|bearer|credential|-----BEGIN |C:\\\\Users\\\\<user>" <file>`. Any hit = file can't be tracked as-is. Flag BLOCKING.
 - **Complete set.** Is any critical dependency missing from the list?
   - Is `config.py` alone enough for `metadata_validation.py`'s transitive imports to all land? (i.e., does `metadata_validation.py` import from `config.py` or other untracked modules not on the list?)
   - Are there `scripts/*.py` must-tracks (beyond the anchor list's implicit coverage via "scripts/refresh_mobile_pack_metadata.py is tracked from R-hygiene2")? The anchor list has NO `scripts/*.py` entries, but the slice TRACKs most of them via Rule 4b. Should any scripts/ file be in the anchor list because it's critical?

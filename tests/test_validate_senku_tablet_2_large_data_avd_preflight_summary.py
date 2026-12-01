@@ -32,10 +32,10 @@ class ValidateSenkuTablet2LargeDataAvdPreflightSummaryTests(unittest.TestCase):
             "confirmation_matched": False,
             "avd_name": "Senku_Tablet_2",
             "expected_serial": "emulator-5554",
-            "avd_home": "C:/Users/tateb/.android/avd",
-            "avd_ini_path": "C:/Users/tateb/.android/avd/Senku_Tablet_2.ini",
-            "avd_path": "C:/Users/tateb/.android/avd/Senku_Tablet_2.avd",
-            "config_path": "C:/Users/tateb/.android/avd/Senku_Tablet_2.avd/config.ini",
+            "avd_home": "C:/Users/example/.android/avd",
+            "avd_ini_path": "C:/Users/example/.android/avd/Senku_Tablet_2.ini",
+            "avd_path": "C:/Users/example/.android/avd/Senku_Tablet_2.avd",
+            "config_path": "C:/Users/example/.android/avd/Senku_Tablet_2.avd/config.ini",
             "desired_data_partition_size": "20G",
             "current_data_partition_size": "6G",
             "config_identity": {
@@ -62,7 +62,7 @@ class ValidateSenkuTablet2LargeDataAvdPreflightSummaryTests(unittest.TestCase):
                 "update_config_disk_data_partition_size": True,
                 "quarantine_stale_userdata_and_snapshots": [
                     {
-                        "path": "C:/Users/tateb/.android/avd/Senku_Tablet_2.avd/userdata-qemu.img.qcow2",
+                        "path": "C:/Users/example/.android/avd/Senku_Tablet_2.avd/userdata-qemu.img.qcow2",
                         "name": "userdata-qemu.img.qcow2",
                         "type": "file",
                         "bytes": 7850000000,

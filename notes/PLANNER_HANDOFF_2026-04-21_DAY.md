@@ -144,7 +144,7 @@ Candidate causes: AVD snapshot restore, a pack push script pointing at an older 
 5. **`notes/R-HOST_DIAGNOSTIC_20260420.md`** + **`notes/R-SEARCH_DIAGNOSTIC_20260421.md`** — two read-only diagnostics that drove this session's harness fixes.
 6. **`notes/R-TELEMETRY_FORWARD_RESEARCH_20260421.md`** — dispatch-ready forward research for the next production-code slice.
 7. **`notes/PLANNER_HANDOFF_2026-04-20_NIGHT.md`** — immediate predecessor.
-8. **Prior handoffs and memory files** at `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\` — no new memories written this session; existing ones still load-bearing.
+8. **Prior handoffs and memory files** at `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\` — no new memories written this session; existing ones still load-bearing.
 
 ## What I got wrong (and what to learn from each)
 

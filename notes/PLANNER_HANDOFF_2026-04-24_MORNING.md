@@ -151,7 +151,7 @@ Suggested order: `EW`, then `EX`, then `EY`, then `EZ`.
 ## Known Caveats
 
 - Full `unittest discover` has previously hit sandbox temp-permission noise. The focused suite above is the reliable acceptance path for these deterministic routing slices.
-- `git status` prints permission warnings for `C:\Users\tateb\.config\git\ignore`; treat as environment noise.
+- `git status` prints permission warnings for `%USERPROFILE%\.config\git\ignore`; treat as environment noise.
 - The worktree is heavily dirty. Do not revert unrelated changes.
 - `EW` should not be rushed into the same slice as `EX`; nosebleed and choking have different builders and false-positive risks.
 

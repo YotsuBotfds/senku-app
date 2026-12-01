@@ -176,7 +176,7 @@ New post-RC considerations from this session:
    "no vendor lock-in" framing is misleading; correct it when
    convenient (it does write frontmatter to files).
 10. **Memory files** at
-    `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`.
+    `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`.
 
 ## What I got wrong (and what to learn from each)
 

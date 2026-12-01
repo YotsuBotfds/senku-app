@@ -40,7 +40,7 @@ constructively. When Tate says "can you inquire about X" or "can
 you scan for Y," he wants real scanning, not reassurance.
 
 He's on Windows. Paths in his messages often look like
-`C:/Users/tateb/Documents/senku_local_testing_bundle_20260410/...`.
+`~/Documents/senku_local_testing_bundle_20260410/...`.
 Your repo-relative paths work fine.
 
 Push back when you disagree, but **verify first**. Don't capitulate
@@ -142,7 +142,7 @@ Superseded:
    (P4), and `BACK-U-04` pointer to the actual runner at
    `scripts/run_abstain_regression_panel.ps1` (P1).
 8. **Memory files** at
-   `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`
+   `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`
    — index in `MEMORY.md`. Three feedback memories I added this
    session:
    - `feedback_slice_alternatives.md` — verify which alternatives

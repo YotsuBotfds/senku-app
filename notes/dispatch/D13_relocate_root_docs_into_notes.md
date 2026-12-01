@@ -111,7 +111,7 @@ Required guidance:
 
 - `notes/dated/CURRENT_LOCAL_TESTING_STATE_20260410.md`
   - add a short note near the top that this is a historical bundle-era local-testing snapshot relocated from the repo root
-  - make clear that the `/Users/tbronson/...` path examples are historical context, not the current quick-start
+  - make clear that the `~/...` path examples are historical context, not the current quick-start
 - `notes/reviews/UI_DIRECTION_AUDIT_20260414.md`
   - add a short note near the top that this is a historical review note relocated from the repo root
   - preserve the substantive audit text

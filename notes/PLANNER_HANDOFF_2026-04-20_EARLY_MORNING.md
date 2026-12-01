@@ -168,7 +168,7 @@ same pattern as R-cls/R-eng/R-pack and R-val2/R-eng2):
    — latest S2-rerun2 summary with the 14/20 breakdown and
    the two named residuals.
 7. **Memory files** at
-   `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`.
+   `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`.
 8. **Optional, only for deeper context:**
    `artifacts/cp9_stage1_rcv5_20260420_063320/pack_build.json`
    (RP2 rollup — substrate under test for S2-rerun2);

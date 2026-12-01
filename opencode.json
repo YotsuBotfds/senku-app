@@ -16,7 +16,7 @@
         "uvx",
         "mcp-server-git",
         "--repository",
-        "C:\\Users\\tateb\\Documents\\senku_local_testing_bundle_20260410"
+        "."
       ],
       "enabled": true,
       "timeout": 60000

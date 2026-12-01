@@ -106,7 +106,7 @@ Flag for Codex reconciliation:
 5. **`notes/R-GAL1_FORWARD_RESEARCH_20260420.md`** — the rationale for R-gal1's tolerance expansion.
 6. **`notes/PLANNER_HANDOFF_2026-04-20_LATE_EVENING.md`** — immediate predecessor.
 7. **Prior handoffs:** `_EVENING`, `_MIDDAY`, `_EARLY_MORNING`, the two 2026-04-19 evening ones. Lessons carry forward.
-8. **Memory files at `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`** — no new memories written this session; existing ones still load-bearing (especially `feedback_collaboration.md` — don't touch trackers).
+8. **Memory files at `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`** — no new memories written this session; existing ones still load-bearing (especially `feedback_collaboration.md` — don't touch trackers).
 
 ## What I got wrong (and what to learn from each)
 

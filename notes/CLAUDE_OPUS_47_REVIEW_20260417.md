@@ -56,7 +56,7 @@ This is not a content gap — GD-444 is correctly retrieved as "accessible shelt
 
 ### P1 — Stability / scale
 
-6. **LiteRT host hardcodes a developer path.** `litert-host-jvm/src/main/java/com/senku/host/LiteRtOpenAiServer.java:92` defaults `modelPath = Path.of("C:\\Users\\tateb\\Downloads\\gemma-4-E2B-it.litertlm")`. Overridable via `--model-path` but any other machine needs the flag. *Fix:* read from `SENKU_LITERT_MODEL_PATH` env var, fail with a clear message if absent.
+6. **LiteRT host hardcodes a developer path.** `litert-host-jvm/src/main/java/com/senku/host/LiteRtOpenAiServer.java:92` defaults `modelPath = Path.of("%USERPROFILE%\\Downloads\\gemma-4-E2B-it.litertlm")`. Overridable via `--model-path` but any other machine needs the flag. *Fix:* read from `SENKU_LITERT_MODEL_PATH` env var, fail with a clear message if absent.
 
 7. **LiteRT host ignores client temperature.** `LiteRtOpenAiServer.java:42` defines `GREEDY_SAMPLER = new SamplerConfig(1, 1.0, 0.0, 0)` — topK=1 forces greedy regardless of temperature. `query.py:9165` and `HostInferenceClient.java:~230` both pass `temperature`. Silently ignored. *Fix:* either honor temperature by constructing a fresh `SamplerConfig` per request, or log a one-liner at startup that greedy is forced.
 

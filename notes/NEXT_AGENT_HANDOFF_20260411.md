@@ -254,7 +254,7 @@ This note was refreshed on `2026-04-12` after extended Android parity work acros
 - Snapshot bundle is now staged and zipped:
   - folder: [`../artifacts/snapshots/senku_android_snapshot_20260412_120727`](../artifacts/snapshots/senku_android_snapshot_20260412_120727)
   - repo-local zip: [`../artifacts/snapshots/senku_android_snapshot_20260412_120727.zip`](../artifacts/snapshots/senku_android_snapshot_20260412_120727.zip)
-  - current user-kept zip copy: [`C:/Users/tateb/Desktop/senku_android_snapshot_20260412_120727.zip`](C:/Users/tateb/Desktop/senku_android_snapshot_20260412_120727.zip)
+  - current user-kept zip copy: [`~/Desktop/senku_android_snapshot_20260412_120727.zip`](~/Desktop/senku_android_snapshot_20260412_120727.zip)
 - Active work-floor record for the current continuation window lives in [`ACTIVE_WORK_LOG_20260412.md`](./ACTIVE_WORK_LOG_20260412.md).
 - On real Android hardware, the current build tries LiteRT `GPU` first and falls back to `CPU` only if GPU init fails.
   - Emulator/x86 remains CPU-first by design.

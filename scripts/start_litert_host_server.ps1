@@ -86,7 +86,7 @@ function Ensure-LiteRtBinary {
         Invoke-WebRequest -Headers @{ "User-Agent" = "Codex" } -Uri $binaryUrl -OutFile $EffectiveBinaryPath
     }
 
-    $upstreamPrebuilt = "C:\Users\tateb\Documents\litert-lm-upstream\prebuilt\windows_x86_64"
+    $upstreamPrebuilt = Join-Path $env:USERPROFILE "Documents\litert-lm-upstream\prebuilt\windows_x86_64"
     if (Test-Path -LiteralPath $upstreamPrebuilt) {
         Get-ChildItem -LiteralPath $upstreamPrebuilt -Filter *.dll | ForEach-Object {
             Copy-IfExists $_.FullName $binDir

@@ -26,8 +26,8 @@ Observed:
 
 ## Decisive evidence
 
-- Screenshot: [stock_install_failure_5556.png](/C:/Users/tateb/Documents/senku_local_testing_bundle_20260410/artifacts/bench/wave_a_closeout_20260418/back_p_02/stock_install_failure_5556.png)
-- UI dump: [window_dump_stock_install_failure_5556.xml](/C:/Users/tateb/Documents/senku_local_testing_bundle_20260410/artifacts/bench/wave_a_closeout_20260418/back_p_02/window_dump_stock_install_failure_5556.xml)
+- Screenshot: [stock_install_failure_5556.png](../artifacts/bench/wave_a_closeout_20260418/back_p_02/stock_install_failure_5556.png)
+- UI dump: [window_dump_stock_install_failure_5556.xml](../artifacts/bench/wave_a_closeout_20260418/back_p_02/window_dump_stock_install_failure_5556.xml)
 
 ## Triage hypothesis
 

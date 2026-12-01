@@ -1477,7 +1477,7 @@ The UI is being treated as a field tool, not a content browser. Design choices s
     - base URL: `http://10.0.2.2:1235/v1`
     - model: `gemma-4-e2b-it-litert`
   - confirmed model file exists locally at:
-    - `C:\Users\tateb\Downloads\gemma-4-E2B-it.litertlm`
+    - `%USERPROFILE%\Downloads\gemma-4-E2B-it.litertlm`
   - restored host service with:
     - `scripts/start_litert_host_server.ps1`
   - host health smoke is now passing:
@@ -3162,7 +3162,7 @@ The UI is being treated as a field tool, not a content browser. Design choices s
   - the main lane did the last-mile diagnosis itself, found the stale accessibility state, patched it, and revalidated with the minimum honest proof set
 
 ## Checkpoint 2026-04-17 09:55:00 -05:00
-- The design-audit follow-on wave started from `C:\Users\tateb\Downloads\senku_design_audit.md` and reconciled the audit against current landed UI instead of treating it like a reset.
+- The design-audit follow-on wave started from `%USERPROFILE%\Downloads\senku_design_audit.md` and reconciled the audit against current landed UI instead of treating it like a reset.
 - Still-real smallest-first slices were narrowed to:
   - search-result scan polish
   - detail answer chunking / step hierarchy

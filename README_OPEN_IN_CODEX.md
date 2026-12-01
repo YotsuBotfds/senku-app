@@ -2,7 +2,7 @@
 
 This bundle is intended to be extracted directly to:
 
-- `/Users/tbronson/Desktop/senku_local_testing_bundle_20260410`
+- `~/Desktop/senku_local_testing_bundle_20260410`
 
 If you want to use the bundled `venv`, do not rename the folder after extraction.
 
@@ -39,7 +39,7 @@ and confirm that the intended local models are loaded.
 ## Quick Start
 
 ```bash
-cd /Users/tbronson/Desktop/senku_local_testing_bundle_20260410
+cd ~/Desktop/senku_local_testing_bundle_20260410
 source venv/bin/activate
 python -m py_compile bench.py query.py ingest.py
 zsh scripts/verify_local_runtime.sh

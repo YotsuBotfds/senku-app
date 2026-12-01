@@ -1,7 +1,7 @@
 # UI Audit Execution - 2026-04-17
 
 Source audit:
-- `C:\Users\tateb\Downloads\senku_design_audit.md`
+- `%USERPROFILE%\Downloads\senku_design_audit.md`
 
 ## Reconciled Still-Real Slices
 

@@ -1,7 +1,7 @@
 # External Review 1151 Execution - 2026-04-17
 
 Source note:
-- `C:\Users\tateb\Documents\senku_local_testing_bundle_20260410\1151-4-17-26.html`
+- `%USERPROFILE%\Documents\senku_local_testing_bundle_20260410\1151-4-17-26.html`
 
 Purpose:
 - pick the still-usable ideas from the second review wave

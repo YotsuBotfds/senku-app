@@ -1,6 +1,6 @@
 # Deep Research Report Backlog - 2026-04-25
 
-Source: `C:\Users\tateb\Documents\prep\Books\deep-research-report.md`
+Source: `%USERPROFILE%\Documents\prep\Books\deep-research-report.md`
 
 ## Thesis
 

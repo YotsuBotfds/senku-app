@@ -1,6 +1,6 @@
 # Deep Research Report Triage - 2026-04-26
 
-Source report: `C:\Users\tateb\Downloads\deep-research-report.md`
+Source report: `%USERPROFILE%\Downloads\deep-research-report.md`
 Triage time: 2026-04-26 morning
 
 ## Corrections

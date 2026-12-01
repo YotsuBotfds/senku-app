@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 const { spawn } = require('node:child_process');
+const path = require('node:path');
 const readline = require('node:readline');
 
 function sleep(ms) {
@@ -204,7 +205,7 @@ async function runPuppeteerSmoke() {
 
 async function runGitSmoke() {
   const label = 'git';
-  const repo = 'C:\\Users\\tateb\\Documents\\senku_local_testing_bundle_20260410';
+  const repo = path.resolve(__dirname, '..');
   const proc = spawnServer(`uvx mcp-server-git --repository ${quoteCmdArg(repo)}`);
   const client = createMcpClient(proc, label);
   try {

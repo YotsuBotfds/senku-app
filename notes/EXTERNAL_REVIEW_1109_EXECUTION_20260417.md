@@ -1,7 +1,7 @@
 # External Review 1109 Execution - 2026-04-17
 
 Source note:
-- `C:\Users\tateb\Downloads\externalreview1109-4-17-26`
+- `%USERPROFILE%\Downloads\externalreview1109-4-17-26`
 
 Purpose:
 - turn the external review into a real execution tracker

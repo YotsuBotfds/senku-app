@@ -210,7 +210,7 @@ following will be stale and should be the D7 scope:
    for the ready slice. Note it has ONE known error: claims GD-446
    is "(untagged)" but it's actually `cabin_house`. Slice corrects.
 7. **Prior handoffs and memory files** at
-   `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`
+   `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`
    — existing ones still load-bearing.
 
 ## What I got wrong (and what to learn from each)

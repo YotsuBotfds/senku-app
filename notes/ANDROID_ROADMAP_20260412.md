@@ -93,7 +93,7 @@ Use it together with:
 - Broad-house retrieval is much faster than before, and generic `what next` no longer immediately jumps into air-sealing drift.
 - The current snapshot bundle is staged and zipped in [`../artifacts/snapshots/senku_android_snapshot_20260412_234900`](../artifacts/snapshots/senku_android_snapshot_20260412_234900).
 - Current desktop zip copy:
-  - [`C:/Users/tateb/Desktop/senku_android_snapshot_20260412_234900.zip`](C:/Users/tateb/Desktop/senku_android_snapshot_20260412_234900.zip)
+  - [`~/Desktop/senku_android_snapshot_20260412_234900.zip`](~/Desktop/senku_android_snapshot_20260412_234900.zip)
 - The older morning snapshot still exists too, but the new compact-lane snapshot is the one that matches the current APK, pack, and notes.
 
 ## Active Problems To Solve Next

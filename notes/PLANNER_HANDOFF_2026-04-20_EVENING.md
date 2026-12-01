@@ -120,7 +120,7 @@ Forward research with code-target detail and hidden complexity at
    carry forward.
 7. **`notes/SUBAGENT_WORKFLOW.md`** — dispatch contract.
 8. **Memory files at**
-   `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`.
+   `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`.
    The `project_senku.md` entry was refreshed this session to reflect
    CP9 closure state.
 

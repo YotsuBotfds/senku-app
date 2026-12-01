@@ -135,7 +135,7 @@ stated" grant at dispatch.
    `notes/dispatch/R-pack_poisoning_chunk_rebuild.md` because
    Step 5/5a were expanded post-R-cls.
 7. **Memory files** at
-   `C:\Users\tateb\.claude\projects\C--Users-tateb-Documents-senku-local-testing-bundle-20260410\memory\`.
+   `%USERPROFILE%\.claude\projects\C--Users-<user>-Documents-senku-local-testing-bundle-20260410\memory\`.
    `feedback_slice_prompts_subagent_tags.md` was updated this
    session with the session-level subagent authorization finding.
 8. **Optional, only if a slice fails:**
