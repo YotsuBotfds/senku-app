@@ -22,12 +22,12 @@ Invoke-Step -Title 'Collection stats' -Script {
 }
 
 Invoke-Step -Title 'Manifest summary' -Script {
-    if (-not (Test-Path 'db\ingest_manifest.json')) {
-        Write-Host 'Manifest not found: db\ingest_manifest.json'
+    if (-not (Test-Path 'db-sqlite\ingest_manifest.json')) {
+        Write-Host 'Manifest not found: db-sqlite\ingest_manifest.json'
         return
     }
 
-    $manifest = Get-Content 'db\ingest_manifest.json' -Raw | ConvertFrom-Json
+    $manifest = Get-Content 'db-sqlite\ingest_manifest.json' -Raw | ConvertFrom-Json
     $entryCount = @($manifest.PSObject.Properties).Count
     Write-Host ("Manifest entries: {0}" -f $entryCount)
     @($manifest.PSObject.Properties | Select-Object -First 5 Name, Value) | Format-Table -AutoSize

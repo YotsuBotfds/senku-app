@@ -167,7 +167,7 @@ def evaluate_ingest_freshness(
     compendium_dir: str = config.COMPENDIUM_DIR,
     manifest_path: str | None = None,
 ) -> IngestFreshnessReport:
-    manifest_path = manifest_path or os.path.join(config.CHROMA_DB_DIR, "ingest_manifest.json")
+    manifest_path = manifest_path or os.path.join(config.INDEX_DIR, "ingest_manifest.json")
     guide_info = collect_guide_file_info(compendium_dir)
     manifest, manifest_error = load_manifest(manifest_path)
     if manifest is None:

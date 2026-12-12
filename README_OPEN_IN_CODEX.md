@@ -1,5 +1,7 @@
 # Open In Codex
 
+These instructions describe the April 2026 snapshot. For a current checkout use the [local index setup](docs/LOCAL_INDEX.md). The old bundled environment and database belong to that historical build.
+
 This bundle is intended to be extracted directly to:
 
 - `~/Desktop/senku_local_testing_bundle_20260410`

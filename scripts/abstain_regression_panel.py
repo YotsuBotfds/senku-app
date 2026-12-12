@@ -30,9 +30,9 @@ def _parse_args() -> argparse.Namespace:
         help="Embedding endpoint override. Defaults to config.LM_STUDIO_URL.",
     )
     parser.add_argument(
-        "--chroma-db-dir",
+        "--index-dir", "--chroma-db-dir",
         default=None,
-        help="Chroma DB path override. Defaults to config.CHROMA_DB_DIR.",
+        help="Senku SQLite index path override. Defaults to config.INDEX_DIR.",
     )
     return parser.parse_args()
 
@@ -449,7 +449,7 @@ if __name__ == "__main__":
     if str(repo_root) not in sys.path:
         sys.path.insert(0, str(repo_root))
 
-    import chromadb
+    from vector_index import VectorIndex
     import config
     import query
 
@@ -458,10 +458,10 @@ if __name__ == "__main__":
     output_dir.mkdir(parents=True, exist_ok=True)
 
     panel_metadata, panel = _load_panel(panel_path)
-    chroma_db_dir = args.chroma_db_dir or config.CHROMA_DB_DIR
+    index_dir = args.index_dir or config.INDEX_DIR
     lm_studio_url = args.lm_studio_url or config.LM_STUDIO_URL
 
-    client = chromadb.PersistentClient(path=chroma_db_dir)
+    client = VectorIndex(path=index_dir)
     collection = client.get_collection("senku_guides")
 
     evaluated_panel = _evaluate_panel(
@@ -479,7 +479,7 @@ if __name__ == "__main__":
         "top_k": args.top_k,
         "collection_count": collection.count(),
         "lm_studio_url": lm_studio_url,
-        "chroma_db_dir": chroma_db_dir,
+        "index_dir": index_dir,
         "row_limit": query._ABSTAIN_ROW_LIMIT,
         "max_overlap_tokens": query._ABSTAIN_MAX_OVERLAP_TOKENS,
         "min_vector_similarity": _round3(query._ABSTAIN_MIN_VECTOR_SIMILARITY),

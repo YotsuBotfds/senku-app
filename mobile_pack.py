@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Iterator, Sequence
 
-import chromadb
+from vector_index import VectorIndex
 
 import config
 from deterministic_special_case_registry import DETERMINISTIC_SPECIAL_CASE_SPECS
@@ -1593,10 +1593,10 @@ def export_mobile_pack(
     )
 
 
-def export_mobile_pack_from_chroma(
+def export_mobile_pack_from_index(
     output_dir,
     *,
-    chroma_dir=None,
+    index_dir=None,
     guides_dir=None,
     collection_name: str = DEFAULT_COLLECTION_NAME,
     embedding_model_id: str = None,
@@ -1604,12 +1604,12 @@ def export_mobile_pack_from_chroma(
     mobile_top_k: int = DEFAULT_MOBILE_TOP_K,
     batch_size: int = DEFAULT_BATCH_SIZE,
 ):
-    """Build a mobile pack from the current guides directory and Chroma collection."""
-    chroma_path = Path(chroma_dir or config.CHROMA_DB_DIR)
+    """Build a mobile pack from the current guides directory and vector collection."""
+    index_path = Path(index_dir or config.INDEX_DIR)
     guides_path = Path(guides_dir or config.COMPENDIUM_DIR)
     embedding_model_id = embedding_model_id or config.EMBED_MODEL
 
-    client = chromadb.PersistentClient(path=str(chroma_path))
+    client = VectorIndex(path=str(index_path))
     collection = client.get_collection(collection_name)
     sorted_ids = _sorted_chunk_ids(collection, batch_size=batch_size)
     if not sorted_ids:
@@ -1618,7 +1618,7 @@ def export_mobile_pack_from_chroma(
     guide_records = load_guide_records(guides_path)
     source = {
         "collection_name": collection_name,
-        "chroma_dir": str(chroma_path),
+        "index_dir": str(index_path),
         "guides_dir": str(guides_path),
         "desktop_top_k": getattr(config, "TOP_K", None),
         "prompt_modes": list(getattr(config, "PROMPT_MODES", ())),

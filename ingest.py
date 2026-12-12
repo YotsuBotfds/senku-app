@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Ingest markdown guides into ChromaDB for RAG retrieval."""
+"""Ingest markdown guides into the local vector index for RAG retrieval."""
 
 import argparse
 import hashlib
 import json
 import os
 import re
-import shutil
 import sqlite3
 import sys
 import time
 from collections import defaultdict
 
-import chromadb
+from vector_index import VectorIndex
 import requests
 import yaml
 from rich.console import Console
@@ -37,9 +36,9 @@ from token_estimation import estimate_tokens
 
 console = Console()
 COLLECTION_NAME = "senku_guides"
-MANIFEST_PATH = os.path.join(config.CHROMA_DB_DIR, "ingest_manifest.json")
+MANIFEST_PATH = os.path.join(config.INDEX_DIR, "ingest_manifest.json")
 METADATA_VALIDATION_REPORT_PATH = os.path.join(
-    config.CHROMA_DB_DIR,
+    config.INDEX_DIR,
     METADATA_VALIDATION_REPORT_FILENAME,
 )
 DEFAULT_EMBEDDING_BATCH_SIZE = 64
@@ -250,11 +249,11 @@ def delete_lexical_records_by_guide_ids(conn, guide_ids):
 
 
 def delete_collection_records_for_guide_ids(collection, guide_ids):
-    """Delete Chroma records for one or more guide IDs."""
+    """Delete vector records for one or more guide IDs."""
     for guide_id in guide_ids:
         result = collection.get(
             where={"guide_id": guide_id},
-            limit=200000,
+            include=[],
         )
         ids = result.get("ids") or []
         if ids:
@@ -858,47 +857,6 @@ def embed_batch_with_retry(texts, batch_label, max_attempts=5):
     raise last_error
 
 
-def get_collection(client):
-    """Get the current collection handle by name.
-
-    Chroma collection handles can become stale during long rebuilds, so reacquire
-    by name instead of trusting a single object for the full ingest.
-    """
-    return client.get_collection(COLLECTION_NAME)
-
-
-def add_records_with_retry(
-    collection, client, ids, texts, embeddings, metadatas, batch_no, max_attempts=3
-):
-    """Add one batch to Chroma, refreshing the collection handle only after failure."""
-    current_collection = collection
-    delay = 1
-    last_error = None
-
-    for attempt in range(1, max_attempts + 1):
-        try:
-            current_collection.add(
-                ids=ids,
-                documents=texts,
-                embeddings=embeddings,
-                metadatas=metadatas,
-            )
-            return current_collection
-        except chromadb.errors.NotFoundError as exc:
-            last_error = exc
-            if attempt == max_attempts:
-                raise
-            console.print(
-                f"[yellow]Collection handle went stale during batch {batch_no}; "
-                f"refreshing and retrying add ({attempt}/{max_attempts})...[/yellow]"
-            )
-            current_collection = get_collection(client)
-            time.sleep(delay)
-            delay = min(delay * 2, 5)
-
-    raise last_error
-
-
 def _bridge_tag_consistency_warnings(guide_records):
     """Return exact bridge-tag inconsistency warnings for ingest validation."""
     warnings = []
@@ -1054,7 +1012,7 @@ def print_stats(collection):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Ingest guides into ChromaDB")
+    parser = argparse.ArgumentParser(description="Ingest guides into the local vector index")
     parser.add_argument("--rebuild", action="store_true", help="Force full re-index")
     parser.add_argument("--stats", action="store_true", help="Print stats and exit")
     parser.add_argument(
@@ -1081,7 +1039,7 @@ def main():
         "--contextual-shadow-only",
         action="store_true",
         help=(
-            "Only write --contextual-shadow-jsonl and exit before Chroma, "
+            "Only write --contextual-shadow-jsonl and exit before vector indexing, "
             "embedding, lexical, or manifest work."
         ),
     )
@@ -1131,15 +1089,11 @@ def main():
         export_contextual_shadow_jsonl(selected_md_files, args.contextual_shadow_jsonl)
         return
 
-    if args.rebuild and not args.stats and os.path.isdir(config.CHROMA_DB_DIR):
-        shutil.rmtree(config.CHROMA_DB_DIR)
-    os.makedirs(config.CHROMA_DB_DIR, exist_ok=True)
-
-    client = chromadb.PersistentClient(path=config.CHROMA_DB_DIR)
+    client = VectorIndex(config.INDEX_DIR)
 
     if args.stats:
         try:
-            collection = get_collection(client)
+            collection = client.get_collection(COLLECTION_NAME)
         except Exception:
             console.print("[red]No collection found. Run ingest first.[/red]")
             sys.exit(1)
@@ -1147,15 +1101,15 @@ def main():
         return
 
     # Check if DB already exists
-    existing = [c.name for c in client.list_collections()]
-    if COLLECTION_NAME in existing and not args.rebuild and not args.files:
+    exists = client.has_collection(COLLECTION_NAME)
+    if exists and not args.rebuild and not args.files:
         console.print(
             "[yellow]Database already exists. Use --rebuild to re-index, "
             "or --stats to view collection info.[/yellow]"
         )
         return
 
-    if args.files and not args.rebuild and COLLECTION_NAME not in existing:
+    if args.files and not args.rebuild and not exists:
         console.print(
             "[red]No collection found for incremental mode. "
             "Use --rebuild for a full index first.[/red]"
@@ -1173,20 +1127,15 @@ def main():
         )
         sys.exit(1)
 
-    # Delete existing collection only for full rebuilds
-    if args.rebuild and COLLECTION_NAME in existing:
-        client.delete_collection(COLLECTION_NAME)
-
-    if args.rebuild or COLLECTION_NAME not in existing:
-        client.create_collection(
-            name=COLLECTION_NAME,
-            metadata={"hnsw:space": "cosine"},
-        )
-
-    collection = get_collection(client)
+    # Reset only Senku's own rows. Never remove the directory or the legacy index.
+    if args.rebuild or not exists:
+        collection = client.create_collection(COLLECTION_NAME, replace=args.rebuild)
+    else:
+        collection = client.get_collection(COLLECTION_NAME)
     lexical_conn = create_lexical_index(config.LEXICAL_DB_PATH)
-    if args.rebuild:
+    if args.rebuild or not exists:
         clear_lexical_records(lexical_conn)
+        save_ingest_manifest({})
 
     incremental_mode = args.files and not args.rebuild
     manifest = load_ingest_manifest() if incremental_mode else {}
@@ -1376,6 +1325,8 @@ def main():
 
         try:
             embeddings = embed_batch_with_retry(retrieval_texts, batch_no)
+            if len(embeddings) != len(texts):
+                raise ValueError("Embedding count does not match the requested batch")
             batch_records = [
                 (text, metadata, embedding, i + j, retrieval_text)
                 for j, (text, metadata, embedding, retrieval_text) in enumerate(
@@ -1427,15 +1378,7 @@ def main():
         retrieval_texts = [record[4] for record in batch_records]
 
         ids = [make_chunk_id(record, record[3]) for record in batch_records]
-        collection = add_records_with_retry(
-            collection,
-            client,
-            ids,
-            texts,
-            embeddings,
-            metadatas,
-            batch_no,
-        )
+        collection.add(ids=ids, documents=texts, embeddings=embeddings, metadatas=metadatas)
         add_lexical_records(lexical_conn, ids, texts, metadatas, retrieval_texts)
         total_chunks += len(batch_records)
         for _rec in batch_records:
@@ -1478,7 +1421,7 @@ def main():
             console.print(f"  [red]{fname}:[/red] {err}")
 
     lexical_conn.close()
-    print_stats(get_collection(client))
+    print_stats(client.get_collection(COLLECTION_NAME))
 
 
 if __name__ == "__main__":

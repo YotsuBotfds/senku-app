@@ -239,7 +239,7 @@ This guide has frontmatter routing language.
         self.assertIn("Applicability: Use for post-flood water treatment order.", text)
         self.assertTrue(text.endswith("Keep this exact operational step."))
 
-    def test_contextual_shadow_only_writes_jsonl_without_chroma_or_embeddings(self):
+    def test_contextual_shadow_only_writes_jsonl_without_index_or_embeddings(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
             guides_dir = root / "guides"
@@ -267,9 +267,9 @@ This raw chunk should stay raw.
             with (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
                 patch.object(
-                    ingest_module.chromadb,
-                    "PersistentClient",
-                    side_effect=AssertionError("Chroma should not be opened"),
+                    ingest_module,
+                    "VectorIndex",
+                    side_effect=AssertionError("Vector index should not be opened"),
                 ),
                 patch.object(
                     ingest_module,
@@ -324,9 +324,9 @@ This raw chunk should stay raw.
             with (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
                 patch.object(
-                    ingest_module.chromadb,
-                    "PersistentClient",
-                    side_effect=AssertionError("Chroma should not be opened"),
+                    ingest_module,
+                    "VectorIndex",
+                    side_effect=AssertionError("Vector index should not be opened"),
                 ),
                 patch.object(
                     ingest_module.requests,
@@ -390,7 +390,7 @@ Second fallback chunk should still align to its shadow record.
 
             with (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
-                patch.object(ingest_module.config, "CHROMA_DB_DIR", str(db_dir)),
+                patch.object(ingest_module.config, "INDEX_DIR", str(db_dir)),
                 patch.object(ingest_module.config, "LEXICAL_DB_PATH", str(lexical_path)),
                 patch.object(ingest_module, "MANIFEST_PATH", str(manifest_path)),
                 patch.object(ingest_module, "METADATA_VALIDATION_REPORT_PATH", str(report_path)),
@@ -476,7 +476,7 @@ Second guide content.
 
             common_patches = (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
-                patch.object(ingest_module.config, "CHROMA_DB_DIR", str(db_dir)),
+                patch.object(ingest_module.config, "INDEX_DIR", str(db_dir)),
                 patch.object(ingest_module.config, "LEXICAL_DB_PATH", str(lexical_path)),
                 patch.object(ingest_module, "MANIFEST_PATH", str(manifest_path)),
                 patch.object(ingest_module, "METADATA_VALIDATION_REPORT_PATH", str(report_path)),
@@ -506,7 +506,7 @@ Second guide content.
 
             with (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
-                patch.object(ingest_module.config, "CHROMA_DB_DIR", str(db_dir)),
+                patch.object(ingest_module.config, "INDEX_DIR", str(db_dir)),
                 patch.object(ingest_module.config, "LEXICAL_DB_PATH", str(lexical_path)),
                 patch.object(ingest_module, "MANIFEST_PATH", str(manifest_path)),
                 patch.object(ingest_module, "METADATA_VALIDATION_REPORT_PATH", str(report_path)),
@@ -574,7 +574,7 @@ Second guide content.
 
             with (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
-                patch.object(ingest_module.config, "CHROMA_DB_DIR", str(db_dir)),
+                patch.object(ingest_module.config, "INDEX_DIR", str(db_dir)),
                 patch.object(ingest_module.config, "LEXICAL_DB_PATH", str(lexical_path)),
                 patch.object(ingest_module, "MANIFEST_PATH", str(manifest_path)),
                 patch.object(ingest_module, "METADATA_VALIDATION_REPORT_PATH", str(report_path)),
@@ -682,7 +682,7 @@ Second content.
 
             with (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
-                patch.object(ingest_module.config, "CHROMA_DB_DIR", str(db_dir)),
+                patch.object(ingest_module.config, "INDEX_DIR", str(db_dir)),
                 patch.object(ingest_module.config, "LEXICAL_DB_PATH", str(lexical_path)),
                 patch.object(ingest_module, "MANIFEST_PATH", str(manifest_path)),
                 patch.object(ingest_module, "METADATA_VALIDATION_REPORT_PATH", str(report_path)),
@@ -748,7 +748,7 @@ Second content.
 
             with (
                 patch.object(ingest_module.config, "COMPENDIUM_DIR", str(guides_dir)),
-                patch.object(ingest_module.config, "CHROMA_DB_DIR", str(db_dir)),
+                patch.object(ingest_module.config, "INDEX_DIR", str(db_dir)),
                 patch.object(ingest_module.config, "LEXICAL_DB_PATH", str(lexical_path)),
                 patch.object(ingest_module, "MANIFEST_PATH", str(manifest_path)),
                 patch.object(ingest_module, "METADATA_VALIDATION_REPORT_PATH", str(report_path)),

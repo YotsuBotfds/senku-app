@@ -7,6 +7,7 @@ changing operational detail here.
 
 - Current planner queue source: [`ACTIVE_WORK_TRACKER_20260426.md`](./ACTIVE_WORK_TRACKER_20260426.md).
   Use it before interpreting `notes/dispatch/` filenames as active work.
+- The desktop index now lives in `db-sqlite/`. See [local index setup and rollback](../docs/LOCAL_INDEX.md) before the first run. Keep the old `db/` and its manifest separate.
 - Desktop retrieval uses hybrid retrieval plus metadata-aware reranking and structured session state in [`query.py`](../query.py).
 - Android app is the active parity project: retrieval quality, prompt shaping, and chat/session continuity.
 - Android UI redesign target screenshots are tracked in `artifacts/mocks/`,

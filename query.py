@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
+from contextlib import closing
 from functools import lru_cache
 from typing import Literal
 
@@ -25,7 +26,7 @@ if sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
-import chromadb
+from vector_index import VectorIndex
 import requests
 from rich.console import Console
 from rich.markdown import Markdown
@@ -14633,7 +14634,7 @@ def _empty_retrieval_results(kind="vector"):
 
 
 def _lexical_rank_distance(rank, limit):
-    """Map lexical rank to a Chroma-like pseudo-distance for hybrid reranking."""
+    """Map lexical rank to a cosine-like pseudo-distance for hybrid reranking."""
     if limit <= 1:
         return LEXICAL_DISTANCE_FLOOR
     return LEXICAL_DISTANCE_FLOOR + (rank / max(limit - 1, 1)) * LEXICAL_DISTANCE_RANGE
@@ -14683,7 +14684,7 @@ def query_lexical_index(text, limit, category=None):
     params.append(limit)
 
     try:
-        with sqlite3.connect(config.LEXICAL_DB_PATH) as conn:
+        with closing(sqlite3.connect(config.LEXICAL_DB_PATH)) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute(sql, params).fetchall()
     except sqlite3.Error:
@@ -17539,7 +17540,7 @@ def main():
         sys.exit(1)
 
     # Load collection
-    client = chromadb.PersistentClient(path=config.CHROMA_DB_DIR)
+    client = VectorIndex(path=config.INDEX_DIR)
     try:
         collection = client.get_collection("senku_guides")
     except Exception:

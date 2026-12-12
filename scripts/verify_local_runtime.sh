@@ -18,7 +18,7 @@ echo "Python: $(python --version 2>&1)"
 echo "Venv: $VIRTUAL_ENV"
 
 python - <<'PY'
-import chromadb
+import numpy
 import requests
 import rich
 import yaml
@@ -28,8 +28,8 @@ PY
 python -m py_compile bench.py query.py ingest.py
 echo "Py compile: OK"
 
-if [[ ! -d db ]]; then
-  echo "Missing db/"
+if [[ ! -f db-sqlite/senku_vectors.sqlite3 ]]; then
+  echo "Missing db-sqlite/"
   exit 1
 fi
 
@@ -38,7 +38,7 @@ if [[ ! -d guides ]]; then
   exit 1
 fi
 
-echo "db/: OK"
+echo "db-sqlite/: OK"
 echo "guides/: OK"
 
 echo "Checking LM Studio..."

@@ -2,7 +2,7 @@
 
 This is analyzer tooling only. It builds temporary shadow indexes from the
 S15 JSONL export and writes paired retrieval-hit metrics without changing
-production Chroma, lexical, query, guide, or Android behavior.
+production vector index, lexical, query, guide, or Android behavior.
 """
 
 from __future__ import annotations
@@ -426,8 +426,8 @@ def result_candidate_guide_ids(results: dict[str, Any], limit: int | None = None
     return _dedupe(ids[:limit] if limit is not None else ids)
 
 
-def sanitize_chroma_metadata(metadata: dict[str, Any]) -> dict[str, str | int | float | bool]:
-    """Keep temporary Chroma metadata within scalar value constraints."""
+def sanitize_vector_metadata(metadata: dict[str, Any]) -> dict[str, str | int | float | bool]:
+    """Keep temporary vector metadata within scalar value constraints."""
     sanitized: dict[str, str | int | float | bool] = {}
     for key, value in metadata.items():
         if value is None:
@@ -791,12 +791,12 @@ def write_outputs(
 class ShadowIndex:
     client: Any
     collection: Any
-    chroma_tempdir: tempfile.TemporaryDirectory[str] | None = None
+    vector_tempdir: tempfile.TemporaryDirectory[str] | None = None
     lexical_tempdir: tempfile.TemporaryDirectory[str] | None = None
     lexical_path: Path | None = None
 
     def cleanup(self) -> None:
-        self.chroma_tempdir = _cleanup_tempdir(self.chroma_tempdir)
+        self.vector_tempdir = _cleanup_tempdir(self.vector_tempdir)
         self.lexical_tempdir = _cleanup_tempdir(self.lexical_tempdir)
 
 
@@ -807,7 +807,7 @@ def _cleanup_tempdir(
         try:
             tempdir.cleanup()
         except PermissionError:
-            # Windows can keep Chroma/SQLite temp files locked for a moment after
+            # Windows can keep SQLite temp files locked for a moment after
             # the script finishes. The indexes are temporary and ignored by git.
             pass
     return None
@@ -826,23 +826,14 @@ def build_shadow_index(
     batch_size: int,
     include_lexical: bool = True,
 ) -> ShadowIndex:
-    import chromadb
+    from vector_index import VectorIndex
     import query
 
-    chroma_tempdir = None
-    if hasattr(chromadb, "EphemeralClient"):
-        client = chromadb.EphemeralClient()
-    else:  # pragma: no cover - compatibility branch for older Chroma.
-        chroma_tempdir = tempfile.TemporaryDirectory(
-            prefix="senku-shadow-chroma-",
-            ignore_cleanup_errors=True,
-        )
-        client = chromadb.PersistentClient(path=chroma_tempdir.name)
-
-    collection = client.create_collection(
-        name=collection_name,
-        metadata={"hnsw:space": "cosine"},
+    vector_tempdir = tempfile.TemporaryDirectory(
+        prefix="senku-shadow-vectors-", ignore_cleanup_errors=True
     )
+    client = VectorIndex(path=vector_tempdir.name)
+    collection = client.create_collection(collection_name)
     for batch in _batched(records, batch_size):
         documents = [record["contextual_retrieval_text"] for record in batch]
         embeddings = query.embed_batch(documents, base_url=embed_url)
@@ -854,7 +845,7 @@ def build_shadow_index(
             ids=[record["chunk_id"] for record in batch],
             documents=documents,
             embeddings=embeddings,
-            metadatas=[sanitize_chroma_metadata(record["metadata"]) for record in batch],
+            metadatas=[sanitize_vector_metadata(record["metadata"]) for record in batch],
         )
 
     lexical_tempdir = None
@@ -882,7 +873,7 @@ def build_shadow_index(
     return ShadowIndex(
         client=client,
         collection=collection,
-        chroma_tempdir=chroma_tempdir,
+        vector_tempdir=vector_tempdir,
         lexical_tempdir=lexical_tempdir,
         lexical_path=lexical_path,
     )
@@ -994,7 +985,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--collection-name",
         default="senku_contextual_shadow_compare",
-        help="Temporary Chroma collection name.",
+        help="Temporary vector collection name.",
     )
     parser.add_argument("--batch-size", type=int, default=64, help="Embedding batch size.")
     parser.add_argument(

@@ -151,7 +151,7 @@ def first_present(record: Mapping[str, Any], keys: Sequence[str]) -> str:
 
 
 def guide_ids_from_results(results: Mapping[str, Any]) -> list[str]:
-    """Extract ranked guide IDs from a Chroma-like retrieval result payload."""
+    """Extract ranked guide IDs from a ranked retrieval result payload."""
     metadatas = results.get("metadatas") if isinstance(results, Mapping) else None
     if not metadatas:
         return []
@@ -414,10 +414,10 @@ def retrieve_for_prompt(
 
 
 def load_collection() -> Any:
-    import chromadb
+    from vector_index import VectorIndex
     import config
 
-    client = chromadb.PersistentClient(path=config.CHROMA_DB_DIR)
+    client = VectorIndex(path=config.INDEX_DIR)
     return client.get_collection("senku_guides")
 
 
