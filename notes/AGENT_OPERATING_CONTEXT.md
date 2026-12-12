@@ -20,7 +20,8 @@ changing operational detail here.
 
 ## Validation Lanes
 
-- GitHub Actions billing posture: workflows are intentionally manual-only.
+- GitHub Actions billing posture: workflows were removed. Dependabot checks
+  root Python dependencies weekly.
   Do not reintroduce automatic `push`, `pull_request`, or scheduled triggers
   without an explicit user request. Use the local gate as the default
   validation lane for new heads; treat `gh run list` only as a sanity check

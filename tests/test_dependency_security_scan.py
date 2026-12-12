@@ -15,7 +15,7 @@ LOCK_SCRIPT_PATH = REPO_ROOT / "scripts" / "compile_python_lock.ps1"
 
 
 class DependabotConfigTests(unittest.TestCase):
-    def test_dependabot_tracks_actions_and_root_python_metadata(self):
+    def test_dependabot_tracks_root_python_metadata(self):
         config = yaml.safe_load(DEPENDABOT_PATH.read_text(encoding="utf-8"))
         self.assertEqual(2, config["version"])
 
@@ -23,7 +23,7 @@ class DependabotConfigTests(unittest.TestCase):
             (entry["package-ecosystem"], entry["directory"]): entry
             for entry in config["updates"]
         }
-        self.assertIn(("github-actions", "/"), updates)
+        self.assertNotIn(("github-actions", "/"), updates)
         self.assertIn(("pip", "/"), updates)
 
         for entry in updates.values():
