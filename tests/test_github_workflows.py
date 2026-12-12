@@ -42,8 +42,13 @@ def _triggers_for(workflow):
 
 
 class GithubWorkflowSecurityTests(unittest.TestCase):
-    def test_workflow_directory_exists_for_manual_workflows_only(self):
-        self.assertTrue(WORKFLOW_DIR.is_dir())
+    def test_actions_updater_matches_checked_in_workflows(self):
+        # Git does not track an empty workflows directory. Keep the manual-only
+        # and permissions checks below for every workflow added in the future.
+        settings = yaml.safe_load((REPO_ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
+        ecosystems = {entry["package-ecosystem"] for entry in settings["updates"]}
+        self.assertIn("pip", ecosystems)
+        self.assertEqual("github-actions" in ecosystems, bool(_workflow_paths()))
 
     def test_workflows_are_manual_only_to_avoid_unbounded_actions_billing(self):
         for path, workflow in _workflow_docs():

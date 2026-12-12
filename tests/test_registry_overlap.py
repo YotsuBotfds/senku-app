@@ -187,7 +187,7 @@ class RegistryOverlapTests(unittest.TestCase):
                 [
                     sys.executable,
                     "-B",
-                    "scripts\\validate_special_cases.py",
+                    str(REPO_ROOT / "scripts" / "validate_special_cases.py"),
                     "--overlap-matrix-json",
                     str(output_path),
                 ],
