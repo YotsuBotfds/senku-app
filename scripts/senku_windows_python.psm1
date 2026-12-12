@@ -56,7 +56,7 @@ function Test-SenkuPythonDeps {
         [Parameter(Mandatory)]
         [string]$PythonPath,
 
-        [string[]]$Modules = @("chromadb", "requests", "rich", "yaml"),
+        [string[]]$Modules = @("numpy", "requests", "rich", "yaml"),
 
         [switch]$ThrowOnFailure
     )

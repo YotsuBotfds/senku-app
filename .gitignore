@@ -47,11 +47,13 @@ test_startprocess_*.txt
 # --- Local runtime data ---
 chroma_db/
 db/
+db-sqlite/
 models/
 
 # --- Python ---
 venv/
 .venv/
+.venvs/
 __pycache__/
 *.pyc
 .pytest_cache/

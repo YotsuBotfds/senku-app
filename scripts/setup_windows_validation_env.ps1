@@ -90,7 +90,7 @@ if ($AllowInstall) {
             Write-Host ""
             Write-Warning "Dependency install failed. In the current sandbox this usually means PyPI/network access is blocked or the required Windows wheels are not cached."
             Write-Host "Needed packages are listed in: $resolvedRequirementsPath"
-            Write-Host "Most validation paths require chromadb, requests, rich, and pyyaml."
+            Write-Host "Most validation paths require numpy, requests, rich, and pyyaml."
             Write-Host "Retry with package/network access, or pre-populate $uvCacheDir with compatible Windows wheels."
             throw
         } finally {

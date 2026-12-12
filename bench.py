@@ -23,7 +23,7 @@ import time
 from datetime import datetime
 from collections import Counter
 
-import chromadb
+from vector_index import VectorIndex
 import requests
 
 import config
@@ -74,16 +74,18 @@ class PreparedPromptGenerationError(RuntimeError):
 
 
 def get_collection_count_with_timeout(db_path, collection_name, timeout=10):
-    """Return collection count, or None if Chroma hangs on count()."""
+    """Return collection count, or None if the index is busy."""
     probe = (
-        "import chromadb, sys\n"
-        "client = chromadb.PersistentClient(path=sys.argv[1])\n"
+        "import sys\n"
+        "from vector_index import VectorIndex\n"
+        "client = VectorIndex(path=sys.argv[1])\n"
         "collection = client.get_collection(sys.argv[2])\n"
         "print(collection.count())\n"
     )
     try:
         result = subprocess.run(
             [sys.executable, "-c", probe, db_path, collection_name],
+            cwd=os.path.dirname(os.path.abspath(__file__)),
             capture_output=True,
             text=True,
             timeout=timeout,
@@ -1909,14 +1911,14 @@ def main():
             print("No reachable embedding servers.")
             sys.exit(1)
 
-        client = chromadb.PersistentClient(path=config.CHROMA_DB_DIR)
+        client = VectorIndex(path=config.INDEX_DIR)
         try:
             collection = client.get_collection("senku_guides")
         except Exception:
             print("No collection found. Run ingest.py first.")
             sys.exit(1)
 
-        chunk_count = get_collection_count_with_timeout(config.CHROMA_DB_DIR, "senku_guides")
+        chunk_count = get_collection_count_with_timeout(config.INDEX_DIR, "senku_guides")
 
     prep_worker_count, prep_worker_reason = _prep_worker_plan(
         embed_urls,

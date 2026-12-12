@@ -16,7 +16,7 @@ from mobile_pack import (  # noqa: E402
     DEFAULT_BATCH_SIZE,
     DEFAULT_COLLECTION_NAME,
     DEFAULT_MOBILE_TOP_K,
-    export_mobile_pack_from_chroma,
+    export_mobile_pack_from_index,
 )
 
 
@@ -29,12 +29,12 @@ def main():
     parser.add_argument(
         "--collection-name",
         default=DEFAULT_COLLECTION_NAME,
-        help=f"Chroma collection name (default: {DEFAULT_COLLECTION_NAME})",
+        help=f"vector collection name (default: {DEFAULT_COLLECTION_NAME})",
     )
     parser.add_argument(
-        "--chroma-dir",
-        default=config.CHROMA_DB_DIR,
-        help=f"Chroma database directory (default: {config.CHROMA_DB_DIR})",
+        "--index-dir", "--chroma-dir",
+        default=config.INDEX_DIR,
+        help=f"Senku SQLite index directory (default: {config.INDEX_DIR})",
     )
     parser.add_argument(
         "--guides-dir",
@@ -62,13 +62,13 @@ def main():
         "--batch-size",
         type=int,
         default=DEFAULT_BATCH_SIZE,
-        help=f"Chunk fetch batch size when reading from Chroma (default: {DEFAULT_BATCH_SIZE})",
+        help=f"Chunk fetch batch size when reading from the index (default: {DEFAULT_BATCH_SIZE})",
     )
     args = parser.parse_args()
 
-    summary = export_mobile_pack_from_chroma(
+    summary = export_mobile_pack_from_index(
         args.output_dir,
-        chroma_dir=args.chroma_dir,
+        index_dir=args.index_dir,
         guides_dir=args.guides_dir,
         collection_name=args.collection_name,
         embedding_model_id=args.embedding_model_id,
