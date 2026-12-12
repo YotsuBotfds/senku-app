@@ -3,3 +3,8 @@ fastembed
 requests
 rich
 pyyaml
+
+# FastEmbed 0.8 caps Pillow below the security fixes in 13.0.
+pillow>=13.0.0; python_version >= "3.11"
+# Exclude ChromaDB dependency releases affected by PYSEC-2026-4404.
+orjson!=3.12.0,!=3.13.0

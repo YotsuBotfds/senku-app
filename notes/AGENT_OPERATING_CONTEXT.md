@@ -27,6 +27,12 @@ changing operational detail here.
   validation lane for new heads; treat `gh run list` only as a sanity check
   that no automatic run was started.
 
+- The Windows validation setup defaults to the unpinned `requirements.txt`.
+  To reproduce the checked-in versions on Windows x64 with CPython 3.13,
+  run `.\scripts\setup_windows_validation_env.ps1 -AllowInstall -RequirementsPath requirements.lock.txt`.
+  Refresh the lock with `.\scripts\compile_python_lock.ps1 -Upgrade` and
+  verify it with `.\scripts\compile_python_lock.ps1 -Check`.
+
 - Standard desktop deterministic/routing check:
 
 ```powershell
