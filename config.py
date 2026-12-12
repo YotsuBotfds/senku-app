@@ -1,8 +1,9 @@
 import os
 
 COMPENDIUM_DIR = os.path.join(os.path.dirname(__file__), "guides")
-CHROMA_DB_DIR = os.path.join(os.path.dirname(__file__), "db")
-LEXICAL_DB_PATH = os.path.join(CHROMA_DB_DIR, "senku_lexical.sqlite3")
+# Preserve the legacy db/ and its matching lexical index for rollback.
+INDEX_DIR = os.path.join(os.path.dirname(__file__), "db-sqlite")
+LEXICAL_DB_PATH = os.path.join(INDEX_DIR, "senku_lexical.sqlite3")
 
 DEFAULT_EMBED_URL = "http://127.0.0.1:1234/v1"
 DEFAULT_GEN_URL = "http://127.0.0.1:1235/v1"
